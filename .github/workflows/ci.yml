@@ -33,7 +33,7 @@ jobs:
           done
 
       # reads and validates the changelog (the last ten versions) as the release does
-      - name: Recupera o histórico da versão para a criação da release
+      - name: Read the changelog of the version for the release
         id: changelog_reader
         uses: dcotecnologia/keepmeachangelog-action@v1
         with:

@@ -2,35 +2,35 @@
 
 ![Thumbnail](cinnamon/thumbnail.png)
 
-**DCO** é um tema escuro para o Cinnamon, derivado do Mint-Y-Dark-Blue, com a barra e o menu inspirados no Windows 11 (modo escuro). Acompanha o pacote de ícones **Slot-Light-Icons** e um applet de menu que abre centralizado na tela.
+**DCO** is a dark theme for Cinnamon, derived from Mint-Y-Dark-Blue, with the panel and the menus inspired by the Windows 11 dark mode. It ships with the **Slot-Light-Icons** icon pack and a start menu applet that opens centered on the screen.
 
 ## Screenshots
 
-**Barra (painel)**
+**Panel**
 
-![Painel](docs/panel.png)
+![Panel](docs/panel.png)
 
 **Menu**
 
 ![Menu](docs/start-menu.png)
 
-## O que está incluído
+## What is included
 
-| Item | Descrição |
+| Item | Description |
 | --- | --- |
-| Tema GTK 2/3/4 e libadwaita | Base Mint-Y-Dark-Blue, renomeada para DCO |
-| Tema do shell (`cinnamon/`) | Painel de 48 px, translúcido, ícones de 24 px, botões com cantos arredondados e indicador azul na janela ativa. Menus e popups em estilo Windows 11 |
-| Bordas de janela (`metacity-1/`) | As do Mint-Y |
-| Ícones (`icons/Slot-Light-Icons`) | Pacote de ícones padrão do tema |
-| Applet de menu (`applets/menu@cinnamon.org`) | Menu do Cinnamon alterado para abrir centralizado no monitor |
-| Ícone do Iniciar (`assets/start.svg`) | Tux |
+| GTK 2/3/4 and libadwaita themes | Mint-Y-Dark-Blue as the base, renamed to DCO |
+| Shell theme (`cinnamon/`) | 48 px translucent panel, 24 px icons, rounded buttons, a blue line under the focused window and a gray one under the open ones. Windows 11 style menus and popups |
+| Window borders (`metacity-1/`) | The Mint-Y ones |
+| Icons (`icons/Slot-Light-Icons`) | The default icon pack of the theme |
+| Menu applet (`applets/menu@cinnamon.org`) | The Cinnamon menu, changed to open centered on the monitor, along the position of the panel |
+| Start icon (`assets/start.svg`) | Tux |
 
-## Requisitos
+## Requirements
 
-- Cinnamon 6.x (testado no 6.6.9)
-- Fonte Segoe UI é opcional; sem ela o painel usa Noto Sans
+- Cinnamon 6.x (tested on 6.6.9)
+- The Segoe UI font is optional; without it the panel uses Noto Sans
 
-## Instalação
+## Installation
 
 ```bash
 git clone git@github.com:dcotecnologia/cinnamon-theme-dco.git ~/Workspace/dco/cinnamon-theme-dco
@@ -38,52 +38,52 @@ cd ~/Workspace/dco/cinnamon-theme-dco
 ./install.sh --apply
 ```
 
-Sem `--apply`, o script só instala (links em `~/.themes` e `~/.local/share/icons` e o applet em `~/.local/share/cinnamon/applets`) e você escolhe o tema em **Configurações → Temas**.
+Without `--apply` the script only installs (links in `~/.themes` and `~/.local/share/icons`, and the applet in `~/.local/share/cinnamon/applets`) and you pick the theme in **Settings → Themes**.
 
-Depois, recarregue o Cinnamon com `Ctrl+Alt+Esc`.
+Then reload Cinnamon with `Ctrl+Alt+Esc`.
 
-### Ajustes manuais no painel
+### Manual panel settings
 
-Algumas coisas ficam nas configurações do Cinnamon, não no tema:
+A few things live in the Cinnamon settings, not in the theme:
 
-- Painel na parte de baixo da tela, com altura de 48 px.
-- Menu e **Grouped window list** na zona central do painel.
-- Ícones da zona central em 24 px (`org.cinnamon panel-zone-icon-sizes`).
-- Título dos botões da lista de janelas desativado.
-- Ícone do menu apontando para `assets/start.svg` (configuração do applet Menu).
-- Relógio com formato `%H:%M\n%d/%m/%Y`.
+- Panel at the bottom of the screen, 48 px high.
+- Menu and **Grouped window list** in the center zone of the panel.
+- Icons of the center zone at 24 px (`org.cinnamon panel-zone-icon-sizes`).
+- Window title of the window list buttons turned off.
+- Menu icon pointing to `assets/start.svg` (setting of the Menu applet).
+- Clock with the format `%H:%M\n%d/%m/%Y`.
 
-## Pacotes
+## Packages
 
-Também dá para empacotar o tema para as principais famílias de distribuições Linux (`make help` lista tudo):
+The theme can also be packaged for the main families of Linux distributions (`make help` lists everything):
 
-| Comando | Resultado | Distribuições |
+| Command | Result | Distributions |
 | --- | --- | --- |
-| `make deb` | `dist/dco-cinnamon-theme_<versão>_all.deb` | Debian, Ubuntu, Linux Mint |
-| `make rpm` | `dist/dco-cinnamon-theme-<versão>-1.noarch.rpm` | Fedora (precisa do `rpmbuild`) |
-| `make arch` | `dist/dco-cinnamon-theme-<versão>-1-any.pkg.tar.zst` | Arch Linux, Manjaro (precisa do `zstd`) |
-| `make tar` | `dist/dco-cinnamon-theme-<versão>.tar.gz` | qualquer uma |
-| `make packages` | todos os anteriores | |
+| `make deb` | `dist/dco-cinnamon-theme_<version>_all.deb` | Debian, Ubuntu, Linux Mint |
+| `make rpm` | `dist/dco-cinnamon-theme-<version>-1.noarch.rpm` | Fedora (needs `rpmbuild`) |
+| `make arch` | `dist/dco-cinnamon-theme-<version>-1-any.pkg.tar.zst` | Arch Linux, Manjaro (needs `zstd`) |
+| `make tar` | `dist/dco-cinnamon-theme-<version>.tar.gz` | any |
+| `make packages` | all of the above | |
 
-Os pacotes instalam o tema em `/usr/share/themes/DCO` e os ícones em `/usr/share/icons`. Depois de instalar, cada usuário roda `dco-theme-setup --apply` para instalar o applet do menu centralizado e ativar o tema.
+The packages install the theme in `/usr/share/themes/DCO` and the icons in `/usr/share/icons`. After installing, each user runs `dco-theme-setup --apply` to install the centered menu applet and activate the theme.
 
-Os pacotes de cada versão são gerados pelo workflow **Release** quando se envia uma tag `v*` e ficam na página de releases do repositório. A versão está no arquivo `VERSION` e deve ser igual à da tag.
+The packages of each version are built by the **Release** workflow when a `v*` tag is pushed, and are published on the releases page of the repository. The version is in the `VERSION` file and must match the tag.
 
-## Desinstalação
+## Uninstallation
 
 ```bash
 ./uninstall.sh --restore
 ```
 
-Isso remove os links e o applet instalados e volta para o Mint-Y-Dark-Blue. Sem `--restore`, as configurações atuais do Cinnamon não são alteradas. Reinicie o Cinnamon (`Ctrl+Alt+Esc`) depois.
+This removes the installed links and the applet and goes back to Mint-Y-Dark-Blue. Without `--restore` the current Cinnamon settings are not changed. Reload Cinnamon (`Ctrl+Alt+Esc`) afterwards.
 
-## Limitações
+## Limitations
 
-- O Cinnamon não faz desfoque (acrílico/mica) no painel; há só transparência.
-- O indicador da janela ativa ocupa a largura inteira do botão, não a pílula curta do Windows 11.
-- O menu mantém o layout do Cinnamon, sem a grade de apps fixados do Windows 11.
+- Cinnamon cannot blur (acrylic/mica) the panel; there is only transparency.
+- The indicator of the focused window takes the whole width of the button, not the short pill of Windows 11.
+- The menu keeps the layout of Cinnamon, without the grid of pinned apps of Windows 11.
 
-## Créditos
+## Credits
 
-- Base: [Mint-Y](https://github.com/linuxmint/mint-y-theme), do Linux Mint (GPL-3.0).
-- Ícones: Slot-Light-Icons, por l4k1. Consulte a licença do pacote em `icons/Slot-Light-Icons`.
+- Base: [Mint-Y](https://github.com/linuxmint/mint-y-theme), from Linux Mint (GPL-3.0).
+- Icons: Slot-Light-Icons, by l4k1. Check the license of the pack in `icons/Slot-Light-Icons`.

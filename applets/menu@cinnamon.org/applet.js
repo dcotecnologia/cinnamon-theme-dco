@@ -4,6 +4,7 @@ const Cinnamon = imports.gi.Cinnamon;
 const St = imports.gi.St;
 const Clutter = imports.gi.Clutter;
 const Main = imports.ui.main;
+const PanelLoc = imports.ui.panel.PanelLoc;
 const MessageTray = imports.ui.messageTray;
 const PopupMenu = imports.ui.popupMenu;
 const UserWidget = imports.ui.userWidget;
@@ -1110,26 +1111,31 @@ class FavoriteAppsBox {
 class Menu extends Applet.AppletPopupMenu {
     constructor(launcher, orientation) {
         super(launcher, orientation);
+        this._dcoSide = orientation;
     }
 
-    open(animate) {
-        super.open(animate);
-        // DCO: center the menu on the monitor, like the Windows 11 start menu
-        if (!this._dcoCenterId) {
-            this._dcoCenterId = this.actor.connect('allocation-changed', () => this._dcoCenter());
+    // DCO: center the menu on the work area of the monitor, along the panel, like the
+    // Windows 11 start menu. The axis across the panel stays where Cinnamon puts it.
+    _calculatePosition() {
+        let [xPos, yPos] = super._calculatePosition();
+        let monitor = Main.layoutManager.findMonitorForActor(this.sourceActor);
+        let [, , natWidth, natHeight] = this.actor.get_preferred_size();
+        let x1 = monitor.x, x2 = monitor.x + monitor.width;
+        let y1 = monitor.y, y2 = monitor.y + monitor.height;
+        for (let panel of Main.panelManager.getPanelsInMonitor(monitor.index)) {
+            if (!panel.getIsVisible()) continue;
+            switch (panel.panelPosition) {
+                case PanelLoc.left: x1 += panel.actor.width; break;
+                case PanelLoc.right: x2 -= panel.actor.width; break;
+                case PanelLoc.top: y1 += panel.actor.height; break;
+                case PanelLoc.bottom: y2 -= panel.actor.height; break;
+            }
         }
-        this._dcoCenter();
-        Mainloop.timeout_add(60, () => { this._dcoCenter(); return false; });
-    }
-
-    _dcoCenter() {
-        let mon = Main.layoutManager.findMonitorForActor(this.sourceActor) || Main.layoutManager.primaryMonitor;
-        // Measure the visible content box (not the box pointer actor, which has extra margins)
-        let [bx, by] = this.box.get_transformed_position();
-        let bw = this.box.get_transformed_size()[0];
-        let delta = Math.round(mon.x + (mon.width - bw) / 2 - bx);
-        if (Math.abs(delta) > 1)
-            this.actor.set_x(this.actor.x + delta);
+        if (this._dcoSide === St.Side.LEFT || this._dcoSide === St.Side.RIGHT)
+            yPos = y1 + (y2 - y1 - natHeight) / 2;
+        else
+            xPos = x1 + (x2 - x1 - natWidth) / 2;
+        return [Math.round(xPos), Math.round(yPos)];
     }
 
     _onKeyPressEvent(actor, event) {
