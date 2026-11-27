@@ -1160,7 +1160,7 @@ StScrollBar {
   height: 38px;
   max-height: 38px;
   min-height: 38px;
-  border-radius: 4px 4px 0 0;
+  border-radius: 0;
   border-color: transparent;
   transition-duration: 100;
   color: rgba(255, 255, 255, 0.85); }
@@ -1222,7 +1222,7 @@ StScrollBar {
   height: 38px;
   max-height: 38px;
   min-height: 38px;
-  border-radius: 4px 4px 0 0;
+  border-radius: 0;
   border-color: transparent;
   transition-duration: 100;
   color: rgba(255, 255, 255, 0.85); }
@@ -1469,7 +1469,7 @@ StScrollBar {
   margin-right: 4px;
   margin-top: 0;
   margin-bottom: 0;
-    border-radius: 6px;
+    border-radius: 0;
     transition-duration: 200; }
     .panel-launchers .launcher:hover {
       background-color: rgba(255, 255, 255, 0.07); }
