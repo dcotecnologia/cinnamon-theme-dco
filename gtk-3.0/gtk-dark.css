@@ -4022,15 +4022,15 @@ window.background.lightdm .lightdm-combo {
 @define-color wm_border #18181b;
 @define-color wm_border_unfocused #242429;
 @define-color wm_shadow alpha(black, 0.35);
-@define-color wm_button_close_bg #0c75de;
-@define-color wm_button_close_hover_bg #3d99f5;
-@define-color wm_button_close_active_bg #07427d;
-@define-color wm_icon_close_bg #F8F8F8;
-@define-color wm_button_hover_bg #4C4C50;
-@define-color wm_button_active_bg #949498;
-@define-color wm_icon_bg #909090;
-@define-color wm_icon_unfocused_bg #555559;
-@define-color wm_icon_hover_bg #C4C7CC;
+@define-color wm_button_close_bg #c42b1c;
+@define-color wm_button_close_hover_bg #c42b1c;
+@define-color wm_button_close_active_bg #b22a1b;
+@define-color wm_icon_close_bg #ffffff;
+@define-color wm_button_hover_bg #363636;
+@define-color wm_button_active_bg #2e2e2e;
+@define-color wm_icon_bg #cccccc;
+@define-color wm_icon_unfocused_bg #6e6e6e;
+@define-color wm_icon_hover_bg #ffffff;
 @define-color wm_icon_active_bg #FFFFFF;
 /* Based on _Adwaita-base.scss from libhandy */
 popover.combo {
@@ -4143,3 +4143,159 @@ hdyleaflet:last-child headerbar {
 
 hdyleaflet:first-child headerbar {
   border-top-left-radius: 8px; }
+
+/* ===== DCO: Windows 11 window controls (minimize, maximize, close) ===== */
+/* the glyphs come from the Slot-Light-Win11-Icons icon theme (window-*-symbolic) */
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 46px;
+  min-height: 30px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  border-width: 0;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+  color: #cccccc; }
+  headerbar button.titlebutton:backdrop,
+  .titlebar button.titlebutton:backdrop {
+    color: #6e6e6e; }
+  headerbar button.titlebutton:hover,
+  .titlebar button.titlebutton:hover {
+    color: #ffffff;
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.10); }
+  headerbar button.titlebutton:active,
+  .titlebar button.titlebutton:active {
+    color: #ffffff;
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.06); }
+  headerbar button.titlebutton.close:hover,
+  .titlebar button.titlebutton.close:hover {
+    background-image: none;
+    background-color: #c42b1c; }
+  headerbar button.titlebutton.close:active,
+  .titlebar button.titlebutton.close:active {
+    background-image: none;
+    background-color: #b22a1b; }
+  headerbar button.titlebutton.minimize,
+  headerbar button.titlebutton.maximize,
+  headerbar button.titlebutton.close,
+  .titlebar button.titlebutton.minimize,
+  .titlebar button.titlebutton.maximize,
+  .titlebar button.titlebutton.close {
+    -gtk-icon-theme: "Slot-Light-Win11-Icons"; }
+headerbar button.titlebutton, headerbar button.titlebutton:focus, headerbar button.titlebutton:backdrop,
+.titlebar button.titlebutton, .titlebar button.titlebutton:focus, .titlebar button.titlebutton:backdrop {
+  outline-color: transparent;
+  outline-width: 0;
+  outline-offset: 0;
+  border-color: transparent; }
+headerbar button.titlebutton image, .titlebar button.titlebutton image {
+  background: none;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  -gtk-icon-shadow: none; }
+
+/* DCO: flat window controls in every state, over the radial gradients of Mint-Y */
+headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.minimize {
+  background-image: none;
+  background-color: transparent;
+  color: #cccccc; }
+headerbar button.titlebutton.minimize:backdrop,
+.titlebar button.titlebutton.minimize:backdrop {
+  background-image: none;
+  background-color: transparent;
+  color: #6e6e6e; }
+headerbar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.minimize:hover {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff; }
+headerbar button.titlebutton.minimize:hover:backdrop,
+.titlebar button.titlebutton.minimize:hover:backdrop {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff; }
+headerbar button.titlebutton.minimize:active,
+.titlebar button.titlebutton.minimize:active {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff; }
+headerbar button.titlebutton.minimize:active:backdrop,
+.titlebar button.titlebutton.minimize:active:backdrop {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff; }
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.maximize {
+  background-image: none;
+  background-color: transparent;
+  color: #cccccc; }
+headerbar button.titlebutton.maximize:backdrop,
+.titlebar button.titlebutton.maximize:backdrop {
+  background-image: none;
+  background-color: transparent;
+  color: #6e6e6e; }
+headerbar button.titlebutton.maximize:hover,
+.titlebar button.titlebutton.maximize:hover {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff; }
+headerbar button.titlebutton.maximize:hover:backdrop,
+.titlebar button.titlebutton.maximize:hover:backdrop {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff; }
+headerbar button.titlebutton.maximize:active,
+.titlebar button.titlebutton.maximize:active {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff; }
+headerbar button.titlebutton.maximize:active:backdrop,
+.titlebar button.titlebutton.maximize:active:backdrop {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff; }
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close {
+  background-image: none;
+  background-color: transparent;
+  color: #cccccc; }
+headerbar button.titlebutton.close:backdrop,
+.titlebar button.titlebutton.close:backdrop {
+  background-image: none;
+  background-color: transparent;
+  color: #6e6e6e; }
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+  background-image: none;
+  background-color: #c42b1c;
+  color: #ffffff; }
+headerbar button.titlebutton.close:hover:backdrop,
+.titlebar button.titlebutton.close:hover:backdrop {
+  background-image: none;
+  background-color: #c42b1c;
+  color: #ffffff; }
+headerbar button.titlebutton.close:active,
+.titlebar button.titlebutton.close:active {
+  background-image: none;
+  background-color: #b22a1b;
+  color: #ffffff; }
+headerbar button.titlebutton.close:active:backdrop,
+.titlebar button.titlebutton.close:active:backdrop {
+  background-image: none;
+  background-color: #b22a1b;
+  color: #ffffff; }
+
+button.titlebutton.close, button.close.titlebutton, window button.titlebutton.close, headerbar.titlebar button.titlebutton.close,
+button.titlebutton.close:hover, button.titlebutton.close:backdrop, button.titlebutton.close:active, button.titlebutton.close:checked, button.titlebutton.close:focus {
+  background-image: none;
+  background-color: transparent;
+  box-shadow: none;
+  border-color: transparent; }
+button.titlebutton.close:hover, window button.titlebutton.close:hover, headerbar.titlebar button.titlebutton.close:hover {
+  background-color: #c42b1c; }

@@ -13,6 +13,6 @@ if [[ "${1:-}" == "--apply" ]]; then
   gsettings set org.cinnamon.theme name 'DCO'
   gsettings set org.cinnamon.desktop.interface gtk-theme 'DCO'
   gsettings set org.cinnamon.desktop.wm.preferences theme 'DCO'
-  gsettings set org.cinnamon.desktop.interface icon-theme 'Slot-Light-Icons'
+  gsettings set org.cinnamon.desktop.interface icon-theme 'Slot-Light-Win11-Icons'
 fi
 echo "Done. Restart Cinnamon with Ctrl+Alt+Esc. The icon of the menu button is $SHARE/assets/start.svg"

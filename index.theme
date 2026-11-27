@@ -7,6 +7,6 @@ Encoding=UTF-8
 [X-GNOME-Metatheme]
 GtkTheme=DCO
 MetacityTheme=DCO
-IconTheme=Slot-Light-Icons
+IconTheme=Slot-Light-Win11-Icons
 CursorTheme=Bibata-Modern-Classic
 ButtonLayout=:minimize,maximize,close

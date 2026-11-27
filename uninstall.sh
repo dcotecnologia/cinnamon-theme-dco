@@ -3,7 +3,9 @@
 set -euo pipefail
 
 [[ -L ~/.themes/DCO ]] && rm -f ~/.themes/DCO
-[[ -L ~/.local/share/icons/Slot-Light-Icons ]] && rm -f ~/.local/share/icons/Slot-Light-Icons
+for pack in Slot-Light-Icons Slot-Light-Win11-Icons; do
+  [[ -L ~/.local/share/icons/$pack ]] && rm -f ~/.local/share/icons/$pack
+done
 rm -rf ~/.local/share/cinnamon/applets/menu@cinnamon.org
 
 if [[ "${1:-}" == "--restore" ]]; then

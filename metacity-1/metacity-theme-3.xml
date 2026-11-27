@@ -23,19 +23,19 @@
 <!-- window button colors -->
 
 <!-- close -->
-<constant name="C_button_close_bg_focused" value="gtk:custom(selected_bg_color,#35a854)" />
-<constant name="C_button_close_bg_hover" value="shade/gtk:custom(selected_bg_color,#35a854)/1.14" />
-<constant name="C_button_close_bg_active" value="shade/gtk:custom(selected_bg_color,#35a854)/0.8" />
+<constant name="C_button_close_bg_focused" value="gtk:custom(wm_bg,#d9d9d9)" />
+<constant name="C_button_close_bg_hover" value="#c42b1c" />
+<constant name="C_button_close_bg_active" value="#b22a1b" />
 
 <constant name="C_icon_close_bg" value="gtk:custom(wm_icon_close_bg,#F8F8F8)" />
 
 <!-- minimize, maximize -->
-<constant name="C_button_bg_hover" value="gtk:custom(wm_button_hover_bg,#fdfdfd)" />
-<constant name="C_button_bg_active" value="gtk:custom(wm_button_active_bg,#909090)" />
+<constant name="C_button_bg_hover" value="gtk:custom(wm_button_hover_bg,#3a3a3a)" />
+<constant name="C_button_bg_active" value="gtk:custom(wm_button_active_bg,#2e2e2e)" />
 
-<constant name="C_icon_bg_focused" value="gtk:custom(wm_icon_bg,#404040)" />
-<constant name="C_icon_bg_unfocused" value="gtk:custom(wm_icon_unfocused_bg,#b6b6b6)" />
-<constant name="C_icon_bg_hover" value="gtk:custom(wm_icon_hover_bg,#404040)" />
+<constant name="C_icon_bg_focused" value="gtk:custom(wm_icon_bg,#cccccc)" />
+<constant name="C_icon_bg_unfocused" value="gtk:custom(wm_icon_unfocused_bg,#6e6e6e)" />
+<constant name="C_icon_bg_hover" value="gtk:custom(wm_icon_hover_bg,#ffffff)" />
 <constant name="C_icon_bg_active" value="gtk:custom(wm_icon_active_bg,#ffffff)" />
 
 <!-- ::: GEOMETRY ::: -->
@@ -267,7 +267,6 @@
 <!-- close icon -->
 
 <draw_ops name="close_focused">
-	<image filename="button-bg.svg" colorize="C_button_close_bg_focused" x="(width-object_width)/2" y="(height-object_height)/2" width="object_width" height="object_height"/>
 	<image filename="close-icon.svg" colorize="C_icon_close_bg" x="(width-object_width)/2" y="(height-object_height)/2" width="object_width" height="object_height"/>
 </draw_ops>
 
@@ -282,7 +281,6 @@
 </draw_ops>
 
 <draw_ops name="close_unfocused">
-	<image filename="button-bg.svg" colorize="C_icon_bg_unfocused" x="(width-object_width)/2" y="(height-object_height)/2" width="object_width" height="object_height"/>
 	<image filename="close-icon.svg" colorize="C_icon_close_bg" x="(width-object_width)/2" y="(height-object_height)/2" width="object_width" height="object_height"/>
 </draw_ops>
 
