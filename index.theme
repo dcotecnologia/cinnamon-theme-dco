@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=DCO
+Comment=A dark flat theme with transparent elements
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=DCO
+MetacityTheme=DCO
+IconTheme=Slot-Light-Icons
+CursorTheme=Bibata-Modern-Classic
+ButtonLayout=:minimize,maximize,close
