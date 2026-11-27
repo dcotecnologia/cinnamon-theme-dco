@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Finishes the DCO theme installation for the current user.
+#   dco-theme-setup            installs the start-menu applet that opens centered
+#   dco-theme-setup --apply    also activates the theme and the icons
+set -euo pipefail
+SHARE=/usr/share/cinnamon-theme-dco
+
+mkdir -p ~/.local/share/cinnamon/applets
+rm -rf ~/.local/share/cinnamon/applets/menu@cinnamon.org
+cp -a "$SHARE/applets/menu@cinnamon.org" ~/.local/share/cinnamon/applets/
+
+if [[ "${1:-}" == "--apply" ]]; then
+  gsettings set org.cinnamon.theme name 'DCO'
+  gsettings set org.cinnamon.desktop.interface gtk-theme 'DCO'
+  gsettings set org.cinnamon.desktop.wm.preferences theme 'DCO'
+  gsettings set org.cinnamon.desktop.interface icon-theme 'Slot-Light-Icons'
+fi
+echo "Done. Restart Cinnamon with Ctrl+Alt+Esc. The icon of the menu button is $SHARE/assets/start.svg"

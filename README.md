@@ -53,6 +53,22 @@ Algumas coisas ficam nas configurações do Cinnamon, não no tema:
 - Ícone do menu apontando para `assets/start.svg` (configuração do applet Menu).
 - Relógio com formato `%H:%M\n%d/%m/%Y`.
 
+## Pacotes
+
+Também dá para empacotar o tema para as principais famílias de distribuições Linux (`make help` lista tudo):
+
+| Comando | Resultado | Distribuições |
+| --- | --- | --- |
+| `make deb` | `dist/dco-cinnamon-theme_<versão>_all.deb` | Debian, Ubuntu, Linux Mint |
+| `make rpm` | `dist/dco-cinnamon-theme-<versão>-1.noarch.rpm` | Fedora (precisa do `rpmbuild`) |
+| `make arch` | `dist/dco-cinnamon-theme-<versão>-1-any.pkg.tar.zst` | Arch Linux, Manjaro (precisa do `zstd`) |
+| `make tar` | `dist/dco-cinnamon-theme-<versão>.tar.gz` | qualquer uma |
+| `make packages` | todos os anteriores | |
+
+Os pacotes instalam o tema em `/usr/share/themes/DCO` e os ícones em `/usr/share/icons`. Depois de instalar, cada usuário roda `dco-theme-setup --apply` para instalar o applet do menu centralizado e ativar o tema.
+
+Os pacotes de cada versão são gerados pelo workflow **Release** quando se envia uma tag `v*` e ficam na página de releases do repositório. A versão está no arquivo `VERSION` e deve ser igual à da tag.
+
 ## Desinstalação
 
 ```bash

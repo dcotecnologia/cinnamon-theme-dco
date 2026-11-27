@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
+
+      - name: Scripts and packaging tool
+        run: make lint
+
+      - name: The theme is complete
+        run: |
+          for path in index.theme cinnamon/cinnamon.css gtk-3.0/gtk.css gtk-4.0/gtk.css metacity-1 \
+                      icons/Slot-Light-Icons/index.theme applets/menu@cinnamon.org/applet.js assets/start.svg VERSION; do
+            test -e "$path" || { echo "Missing: $path"; exit 1; }
+          done
+
+      # reads and validates the changelog (the last ten versions) as the release does
+      - name: Recupera o histórico da versão para a criação da release
+        id: changelog_reader
+        uses: dcotecnologia/keepmeachangelog-action@v1
+        with:
+          validation_depth: 10
+          version: Unreleased
+          path: ./CHANGELOG.md
+
+  packages:
+    name: Packages (${{ matrix.format }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [tar, deb, rpm, arch]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the packaging tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rpm zstd
+
+      - name: Build the ${{ matrix.format }} package
+        run: make ${{ matrix.format }}
+
+      - name: The package was built
+        run: ls -lh dist/ && test -n "$(ls dist/)"
