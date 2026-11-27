@@ -19,9 +19,10 @@
 | Item | Description |
 | --- | --- |
 | GTK 2/3/4 and libadwaita themes | Mint-Y-Dark-Blue as the base, renamed to DCO |
-| Shell theme (`cinnamon/`) | 48 px translucent panel, 24 px icons, rounded buttons, a blue line under the focused window and a gray one under the open ones. Windows 11 style menus and popups |
+| Shell theme (`cinnamon/`) | 48 px translucent panel, 24 px icons, square buttons, a blue line under the focused window and a gray one under the open ones. Windows 11 style menus and popups |
 | Window borders (`metacity-1/`) | The Mint-Y ones |
-| Icons (`icons/Slot-Light-Icons`) | The default icon pack of the theme |
+| Icons (`icons/Slot-Light-Icons`) | The icon pack the theme is built on |
+| Icons (`icons/Slot-Light-Win11-Icons`) | Sits on top of Slot-Light-Icons and replaces the window controls (minimize, maximize, restore, close) with the flat Windows 11 / VS Code ones. This is the default icon theme of DCO |
 | Menu applet (`applets/menu@cinnamon.org`) | The Cinnamon menu, changed to open centered on the monitor, along the position of the panel |
 | Start icon (`assets/start.svg`) | Tux |
 
@@ -38,7 +39,7 @@ cd ~/Workspace/dco/cinnamon-theme-dco
 ./install.sh --apply
 ```
 
-Without `--apply` the script only installs (links in `~/.themes` and `~/.local/share/icons`, and the applet in `~/.local/share/cinnamon/applets`) and you pick the theme in **Settings → Themes**.
+Without `--apply` the script only installs (links in `~/.themes` and `~/.local/share/icons` for both icon packs, and the applet in `~/.local/share/cinnamon/applets`) and you pick the theme in **Settings → Themes**.
 
 Then reload Cinnamon with `Ctrl+Alt+Esc`.
 
@@ -83,7 +84,17 @@ This removes the installed links and the applet and goes back to Mint-Y-Dark-Blu
 - The indicator of the focused window takes the whole width of the button, not the short pill of Windows 11.
 - The menu keeps the layout of Cinnamon, without the grid of pinned apps of Windows 11.
 
-## Credits
+## License
 
-- Base: [Mint-Y](https://github.com/linuxmint/mint-y-theme), from Linux Mint (GPL-3.0).
-- Icons: Slot-Light-Icons, by l4k1. Check the license of the pack in `icons/Slot-Light-Icons`.
+The DCO theme is distributed under the [GNU General Public License, version 3](LICENSE).
+
+It includes and derives from works by others, all under GPL-compatible licenses. Their authors and licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md):
+
+- **Mint-Y** (GTK, shell and window border themes), by Linux Mint, based on the Arc theme by horst3180: GPL-3.0.
+- **Slot-Light-Icons**, by l4k1 ([source](https://github.com/L4ki/Slot-Plasma-Themes)): GPL-3.0. It is shipped unmodified in `icons/Slot-Light-Icons`, with its license and a notice.
+- **Slot-Light-Win11-Icons**: a derivative of Slot-Light-Icons that only replaces the window controls. It stays under GPL-3.0 and its modifications are stated in `icons/Slot-Light-Win11-Icons/NOTICE.md`.
+- **Menu applet**, by the Cinnamon project: GPL-2.0-or-later.
+
+The packages (`.deb`, `.rpm`, Arch) install the license and the notices in `/usr/share/licenses/dco-cinnamon-theme`.
+
+The icons are not the work of the DCO theme author, who claims no rights over them.

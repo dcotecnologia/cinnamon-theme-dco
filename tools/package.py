@@ -65,16 +65,21 @@ def stage() -> Path:
         else:
             shutil.copy2(src, themes / item)
 
-    shutil.copytree(
-        ROOT / "icons/Slot-Light-Icons",
-        STAGE / "usr/share/icons/Slot-Light-Icons",
-        symlinks=True,
-    )
+    for pack in ("Slot-Light-Icons", "Slot-Light-Win11-Icons"):
+        shutil.copytree(ROOT / "icons" / pack, STAGE / "usr/share/icons" / pack, symlinks=True)
 
     share = STAGE / "usr/share/cinnamon-theme-dco"
     shutil.copytree(ROOT / "applets", share / "applets", symlinks=True)
     shutil.copytree(ROOT / "assets", share / "assets")
     shutil.copy2(ROOT / "README.md", share / "README.md")
+
+    # the license and the notices of the third-party works travel with the package
+    licenses = STAGE / "usr/share/licenses" / NAME
+    licenses.mkdir(parents=True)
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        shutil.copy2(ROOT / name, licenses / name)
+    for pack in ("Slot-Light-Icons", "Slot-Light-Win11-Icons"):
+        shutil.copy2(ROOT / "icons" / pack / "NOTICE.md", licenses / f"NOTICE-{pack}.md")
 
     bindir = STAGE / "usr/bin"
     bindir.mkdir(parents=True)
@@ -122,6 +127,9 @@ def build_deb() -> Path:
     if deb.exists():
         shutil.rmtree(deb)
     shutil.copytree(STAGE, deb, symlinks=True)
+    doc = deb / "usr/share/doc" / NAME
+    doc.mkdir(parents=True)
+    shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", doc / "copyright")
     control = deb / "DEBIAN"
     control.mkdir()
     (control / "control").write_text(
@@ -161,7 +169,7 @@ Name:           {NAME}
 Version:        {version().replace("-", "~")}
 Release:        1
 Summary:        {SUMMARY}
-License:        GPL-3.0-or-later
+License:        GPL-3.0-only
 URL:            {URL}
 BuildArch:      noarch
 Requires:       cinnamon
@@ -176,7 +184,9 @@ cp -a {STAGE}/. %{{buildroot}}/
 %files
 /usr/share/themes/DCO
 /usr/share/icons/Slot-Light-Icons
+/usr/share/icons/Slot-Light-Win11-Icons
 /usr/share/cinnamon-theme-dco
+/usr/share/licenses/dco-cinnamon-theme
 /usr/bin/dco-theme-setup
 """
     )
