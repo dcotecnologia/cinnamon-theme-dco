@@ -6,11 +6,11 @@
 
 ## Screenshots
 
-**Panel**
+### Panel
 
 ![Panel](docs/panel.png)
 
-**Menu**
+### Menu
 
 ![Menu](docs/start-menu.png)
 
