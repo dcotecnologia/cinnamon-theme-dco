@@ -6,17 +6,10 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [1.0.1] - 2026-11-30
 
-### Added
-
-- A `.vscode/settings.json` that silences the editor warning about `@define-color`, a GTK CSS rule by @danilogco
-
-### Changed
+### Fixed
 
 - The window controls in the title bar are closer together, with the same spacing as the VS Code ones by @danilogco
 - `install.sh --apply` restarts Cinnamon so the theme is reloaded, and reports that the theme was activated by @danilogco
-
-### Fixed
-
 - The menu icon follows the panel icon size of the system, and the menu button has the same size as the app buttons in the center of the panel by @danilogco
 
 ## [1.0.0] - 2026-11-27
