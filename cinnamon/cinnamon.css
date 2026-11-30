@@ -1517,6 +1517,13 @@ StScrollBar {
     border-image: none;
     background-color: rgba(252, 65, 56, 0.5); }
 
+#panelCenter .applet-box {
+  padding: 3px 12px 0 12px;
+  height: 38px;
+  max-height: 38px;
+  min-height: 38px;
+  min-width: 24px; }
+
 .applet-label {
   font-weight: bold;
   color: #e1e1e1; }

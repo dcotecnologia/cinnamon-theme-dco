@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Changed
+
+- The menu icon follows the panel icon size of the system, and the menu button has the same size as the app buttons in the center of the panel by @danilogco
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

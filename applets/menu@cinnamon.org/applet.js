@@ -1520,11 +1520,9 @@ class CinnamonMenuApplet extends Applet.TextIconApplet {
         let icon_type = this._applet_icon.get_icon_type();
         let size;
 
-        if (this.menuCustom) {
-            size = Math.min(this.menuIconSize, this.panel.height);
-        } else {
-            size = this.getPanelIconSize(icon_type);
-        }
+        // Follow the system panel icon size (zone icon sizes) so the menu icon
+        // always matches the other applets instead of having a size of its own.
+        size = this.getPanelIconSize(icon_type);
 
         if (icon_type === St.IconType.FULLCOLOR) {
             this._applet_icon.set_style_class_name('applet-icon');
