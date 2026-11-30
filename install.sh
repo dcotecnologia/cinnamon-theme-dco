@@ -22,5 +22,12 @@ if [[ "${1:-}" == "--apply" ]]; then
   gsettings set org.cinnamon.desktop.interface gtk-theme 'DCO'
   gsettings set org.cinnamon.desktop.wm.preferences theme 'DCO'
   gsettings set org.cinnamon.desktop.interface icon-theme 'Slot-Light-Win11-Icons'
+  # Setting a theme that is already active does nothing, and the window
+  # frames only pick up new CSS when the shell restarts, so reload it.
+  if pgrep -x cinnamon >/dev/null; then
+    (nohup setsid cinnamon --replace >/dev/null 2>&1 &)
+  fi
+  echo "DCO installed and activated."
+else
+  echo "DCO installed. Use --apply to activate it."
 fi
-echo "DCO installed. Use --apply to activate it."

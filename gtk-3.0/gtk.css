@@ -4299,3 +4299,10 @@ button.titlebutton.close:hover, button.titlebutton.close:backdrop, button.titleb
   border-color: transparent; }
 button.titlebutton.close:hover, window button.titlebutton.close:hover, headerbar.titlebar button.titlebutton.close:hover {
   background-color: #c42b1c; }
+
+/* DCO: window controls with the same spacing as the VS Code ones */
+headerbar.default-decoration button.titlebutton,
+.titlebar.default-decoration button.titlebutton {
+  min-width: 0;
+  padding: 0 5px;
+  border-width: 0; }
