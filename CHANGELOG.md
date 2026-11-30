@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
-### Changed
+## [1.0.1] - 2026-11-30
+
+### Fixed
 
 - The menu icon follows the panel icon size of the system, and the menu button has the same size as the app buttons in the center of the panel by @danilogco
 
@@ -20,5 +22,6 @@ All notable changes to this project will be documented in this file. The format 
 - A `Makefile` and `tools/package.py` that build the theme as a `.deb`, an `.rpm`, an Arch Linux package and a generic `.tar.gz` by @danilogco
 - CI and Release workflows: the CI lints the scripts and builds the packages, the Release publishes them on a GitHub release when a `v*` tag is pushed by @danilogco
 
-[Unreleased]: https://github.com/dcotecnologia/cinnamon-theme-dco/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/dcotecnologia/cinnamon-theme-dco/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/dcotecnologia/cinnamon-theme-dco/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dcotecnologia/cinnamon-theme-dco/releases/tag/v1.0.0
