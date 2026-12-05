@@ -12,5 +12,6 @@ if [[ "${1:-}" == "--restore" ]]; then
   gsettings set org.cinnamon.theme name 'cinnamon'
   gsettings set org.cinnamon.desktop.interface gtk-theme 'Mint-Y-Dark-Blue'
   gsettings set org.cinnamon.desktop.wm.preferences theme 'Mint-Y'
+  python3 "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/tools/setup_panel.py" --restore
 fi
 echo "DCO removed. Use --restore to go back to Mint-Y-Dark-Blue. Restart Cinnamon (Ctrl+Alt+Esc)."

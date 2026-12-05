@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Fixed
+
+- `install.sh --apply` and `dco-theme-setup --apply` set up the panel as in the screenshots (bottom, 48 px, menu and grouped window list in the center, 24 px icons, Tux start icon, two-line clock). Before, a panel lower than 48 px cut off the lines under the open and focused windows by @danilogco
+- `uninstall.sh --restore` puts back the panel layout saved before the first `--apply` by @danilogco
+- `dco-theme-setup --apply` restarts Cinnamon, like `install.sh --apply` by @danilogco
+- The lines under the open and focused windows show the same way on any PC: they no longer depend on a 48 px panel (the buttons follow the panel height), they sit 4 px away from the screen edge on a bottom, left or right panel, they work with the panel in any position and with the classic window list too, and the gray one is lighter (60% white instead of 35%) by @danilogco
+
 ## [1.0.1] - 2026-11-30
 
 ### Fixed

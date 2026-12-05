@@ -72,6 +72,7 @@ def stage() -> Path:
     shutil.copytree(ROOT / "applets", share / "applets", symlinks=True)
     shutil.copytree(ROOT / "assets", share / "assets")
     shutil.copy2(ROOT / "README.md", share / "README.md")
+    shutil.copy2(ROOT / "tools/setup_panel.py", share / "setup_panel.py")
 
     # the license and the notices of the third-party works travel with the package
     licenses = STAGE / "usr/share/licenses" / NAME

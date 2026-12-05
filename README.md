@@ -39,13 +39,15 @@ cd ~/Workspace/dco/cinnamon-theme-dco
 ./install.sh --apply
 ```
 
+With `--apply` the script also activates the theme, sets up the panel as in the screenshots (see below) and restarts Cinnamon.
+
 Without `--apply` the script only installs (links in `~/.themes` and `~/.local/share/icons` for both icon packs, and the applet in `~/.local/share/cinnamon/applets`) and you pick the theme in **Settings → Themes**.
 
 Then reload Cinnamon with `Ctrl+Alt+Esc`.
 
-### Manual panel settings
+### Panel settings
 
-A few things live in the Cinnamon settings, not in the theme:
+A few things live in the Cinnamon settings, not in the theme. `--apply` sets them through `tools/setup_panel.py`; without it, set them by hand:
 
 - Panel at the bottom of the screen, 48 px high.
 - Menu and **Grouped window list** in the center zone of the panel.
@@ -53,6 +55,10 @@ A few things live in the Cinnamon settings, not in the theme:
 - Window title of the window list buttons turned off.
 - Menu icon pointing to `assets/start.svg` (setting of the Menu applet).
 - Clock with the format `%H:%M\n%d/%m/%Y`.
+
+The panel must be 48 px high: the window list buttons are 38 px plus a 3 px line under them, and a lower panel cuts off the lines under the open and focused windows.
+
+The layout the panel had before the first `--apply` is saved in `~/.local/share/cinnamon-theme-dco/panel-backup.json`, and `./uninstall.sh --restore` puts it back.
 
 ## Packages
 
@@ -66,7 +72,7 @@ The theme can also be packaged for the main families of Linux distributions (`ma
 | `make tar` | `dist/dco-cinnamon-theme-<version>.tar.gz` | any |
 | `make packages` | all of the above | |
 
-The packages install the theme in `/usr/share/themes/DCO` and the icons in `/usr/share/icons`. After installing, each user runs `dco-theme-setup --apply` to install the centered menu applet and activate the theme.
+The packages install the theme in `/usr/share/themes/DCO` and the icons in `/usr/share/icons`. After installing, each user runs `dco-theme-setup --apply` to install the centered menu applet, activate the theme and set up the panel.
 
 The packages of each version are built by the **Release** workflow when a `v*` tag is pushed, and are published on the releases page of the repository. The version is in the `VERSION` file and must match the tag.
 
@@ -76,7 +82,7 @@ The packages of each version are built by the **Release** workflow when a `v*` t
 ./uninstall.sh --restore
 ```
 
-This removes the installed links and the applet and goes back to Mint-Y-Dark-Blue. Without `--restore` the current Cinnamon settings are not changed. Reload Cinnamon (`Ctrl+Alt+Esc`) afterwards.
+This removes the installed links and the applet, goes back to Mint-Y-Dark-Blue and restores the panel layout saved by `--apply`. Without `--restore` the current Cinnamon settings are not changed. Reload Cinnamon (`Ctrl+Alt+Esc`) afterwards.
 
 ## Limitations
 

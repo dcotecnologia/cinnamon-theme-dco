@@ -22,7 +22,7 @@ restore: ## Uninstall and go back to Mint-Y-Dark-Blue
 lint: ## Check the scripts, the packaging tool and the theme files
 	bash -n install.sh uninstall.sh packaging/dco-theme-setup
 	@if command -v shellcheck >/dev/null; then shellcheck install.sh uninstall.sh packaging/dco-theme-setup; else echo "shellcheck not installed, skipped"; fi
-	$(PYTHON) -m py_compile tools/package.py tools/check_theme.py
+	$(PYTHON) -m py_compile tools/package.py tools/check_theme.py tools/setup_panel.py
 	$(PYTHON) tools/check_theme.py
 
 tar: ## Build the generic .tar.gz in dist/

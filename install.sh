@@ -22,6 +22,8 @@ if [[ "${1:-}" == "--apply" ]]; then
   gsettings set org.cinnamon.desktop.interface gtk-theme 'DCO'
   gsettings set org.cinnamon.desktop.wm.preferences theme 'DCO'
   gsettings set org.cinnamon.desktop.interface icon-theme 'Slot-Light-Win11-Icons'
+  # The panel layout of the screenshots: bottom, 48 px, menu and window list centered
+  python3 "$SRC/tools/setup_panel.py" "$SRC/assets/start.svg"
   # Setting a theme that is already active does nothing, and the window
   # frames only pick up new CSS when the shell restarts, so reload it.
   if pgrep -x cinnamon >/dev/null; then

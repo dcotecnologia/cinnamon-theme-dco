@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Finishes the DCO theme installation for the current user.
 #   dco-theme-setup            installs the start-menu applet that opens centered
-#   dco-theme-setup --apply    also activates the theme and the icons
+#   dco-theme-setup --apply    also activates the theme and the icons, sets up the panel
+#                              and restarts Cinnamon
 set -euo pipefail
 SHARE=/usr/share/cinnamon-theme-dco
 
@@ -14,5 +15,11 @@ if [[ "${1:-}" == "--apply" ]]; then
   gsettings set org.cinnamon.desktop.interface gtk-theme 'DCO'
   gsettings set org.cinnamon.desktop.wm.preferences theme 'DCO'
   gsettings set org.cinnamon.desktop.interface icon-theme 'Slot-Light-Win11-Icons'
+  python3 "$SHARE/setup_panel.py" "$SHARE/assets/start.svg"
+  if pgrep -x cinnamon >/dev/null; then
+    (nohup setsid cinnamon --replace >/dev/null 2>&1 &)
+  fi
+  echo "DCO installed and activated."
+else
+  echo "Done. Use --apply to activate the theme and set up the panel, or restart Cinnamon with Ctrl+Alt+Esc."
 fi
-echo "Done. Restart Cinnamon with Ctrl+Alt+Esc. The icon of the menu button is $SHARE/assets/start.svg"
