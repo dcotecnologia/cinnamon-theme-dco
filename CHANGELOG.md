@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
 ### Fixed
 
 - `install.sh --apply` and `dco-theme-setup --apply` set up the panel as in the screenshots (bottom, 48 px, menu and grouped window list in the center, 24 px icons, Tux start icon, two-line clock). Before, a panel lower than 48 px cut off the lines under the open and focused windows by @danilogco
@@ -31,6 +33,7 @@ All notable changes to this project will be documented in this file. The format 
 - A `Makefile` and `tools/package.py` that build the theme as a `.deb`, an `.rpm`, an Arch Linux package and a generic `.tar.gz` by @danilogco
 - CI and Release workflows: the CI lints the scripts and builds the packages, the Release publishes them on a GitHub release when a `v*` tag is pushed by @danilogco
 
-[Unreleased]: https://github.com/dcotecnologia/cinnamon-theme-dco/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/dcotecnologia/cinnamon-theme-dco/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/dcotecnologia/cinnamon-theme-dco/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/dcotecnologia/cinnamon-theme-dco/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dcotecnologia/cinnamon-theme-dco/releases/tag/v1.0.0
